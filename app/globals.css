@@ -23,6 +23,11 @@ body {
   font-family: var(--font-sans);
 }
 
+/* Form controls nutzen in manchen Browsern nicht die Body-Schrift – explizit erben */
+:where(button, input, select, textarea) {
+  font-family: inherit;
+}
+
 @media print {
   body * {
     visibility: hidden;

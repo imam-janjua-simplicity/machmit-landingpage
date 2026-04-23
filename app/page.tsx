@@ -214,7 +214,7 @@ export default function Home() {
 
   return (
     <div className="min-h-dvh bg-white pb-10 font-sans text-slate-900 scheme-light">
-      <header className="border-b border-slate-100 bg-white px-4 py-5">
+      <header className="border-b border-slate-100 bg-white px-2 py-5 sm:px-3">
         <div className="flex justify-center">
           <Image
             src="/logo.png"

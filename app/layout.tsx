@@ -23,9 +23,9 @@ export default function RootLayout({
   return (
     <html
       lang="de"
-      className={`${brandSans.variable} h-full bg-white antialiased scheme-light`}
+      className={`${brandSans.className} ${brandSans.variable} h-full bg-white antialiased scheme-light`}
     >
-      <body className="min-h-full flex flex-col bg-white font-sans text-slate-900">
+      <body className="min-h-full flex flex-col bg-white text-slate-900">
         {children}
       </body>
     </html>
