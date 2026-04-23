@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useId, useRef, useState } from "react";
 
 const VIDEO_SRC = "/example-video.mp4";
@@ -89,14 +90,14 @@ function StoryVideo({ storyLabel }: { storyLabel: string }) {
         <button
           type="button"
           onClick={handleVideoClick}
-          className="absolute inset-0 flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#004282] focus-visible:ring-offset-2"
+          className="absolute inset-0 flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
           aria-label={showPlayOverlay ? "Video abspielen" : "Video pausieren"}
         >
           {showPlayOverlay && (
             <PlayIcon className="h-16 w-16 drop-shadow-md sm:h-20 sm:w-20" />
           )}
         </button>
-        <div className="pointer-events-none absolute bottom-3 left-3 rounded-full bg-[#004282] px-3 py-1 text-xs font-semibold tracking-wide text-white uppercase">
+        <div className="pointer-events-none absolute bottom-3 left-3 rounded-full bg-brand px-3 py-1 text-xs font-semibold tracking-wide text-white uppercase">
           {storyLabel}
         </div>
       </div>
@@ -128,50 +129,49 @@ function VoucherView({ onClose }: { onClose: () => void }) {
             </svg>
           </div>
           <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
-            Glückwunsch, Profi!
+            Stark gemacht!
           </h2>
           <p className="mt-2 max-w-sm text-sm leading-relaxed text-slate-600 sm:text-base">
-            Du hast alle Berufe perfekt zugeordnet. Deine Präzision hat dir eine
-            Belohnung verdient.
+            Alles korrekt zugeordnet. Zeit für eine kleine Belohnung.
           </p>
         </div>
 
         <div className="border-t border-slate-100 pt-6">
-          <p className="text-center text-xl font-black tracking-tight text-slate-900 uppercase sm:text-2xl">
-            Gutschein für ein Gratis-Eis
-          </p>
-          <p className="mt-4 text-center text-sm italic text-slate-600 sm:text-base">
-            „Die Basis jeder Karriere ist die Leidenschaft für das, was man tut.
-            Und ein kühler Kopf beim Matchen.“
+          <p className="text-center text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+            Dein Gratis-Eis-Gutschein
           </p>
 
-          <ul className="mt-8 space-y-4 text-left text-xs font-semibold tracking-wide text-slate-500 uppercase sm:text-sm">
-            <li className="flex gap-3">
-              <span className="mt-0.5 shrink-0 text-slate-400" aria-hidden>
-                <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-                  <rect x="3" y="5" width="18" height="16" rx="2" />
-                  <path d="M8 3v4M16 3v4M3 11h18" />
-                </svg>
-              </span>
-              Nur heute gültig
+          <ul className="mt-6 space-y-3 text-sm text-slate-600 sm:text-base">
+            <li className="flex items-center gap-2.5 text-left">
+              <span
+                className="h-1.5 w-1.5 shrink-0 rounded-full bg-brand"
+                aria-hidden
+              />
+              <span>Heute gültig</span>
             </li>
-            <li className="flex gap-3">
-              <span className="mt-0.5 shrink-0 text-slate-400" aria-hidden>
-                <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-                  <path d="M12 21s7-4.35 7-10a7 7 0 10-14 0c0 5.65 7 10 7 10z" />
-                  <circle cx="12" cy="11" r="2.5" />
-                </svg>
-              </span>
-              Einlösbar an der Simplicity Eistheke
+            <li className="flex items-center gap-2.5 text-left">
+              <span
+                className="h-1.5 w-1.5 shrink-0 rounded-full bg-brand"
+                aria-hidden
+              />
+              <span>Einlösbar an der Simplicity Eistheke</span>
             </li>
-            <li className="flex gap-3">
-              <span className="mt-0.5 shrink-0 text-slate-400" aria-hidden>
-                <svg className="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.9.2 2.4.4.6.2 1 .5 1.4 1 .4.4.7.8.9 1.4.2.5.3 1.2.4 2.4.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.2 1.9-.4 2.4-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.5.2-1.2.3-2.4.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.9-.2-2.4-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.5-.3-1.2-.4-2.4-.1-1.3-.1-1.7-.1-4.9s0-3.6.1-4.9c.1-1.2.2-1.9.4-2.4.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.5-.2 1.2-.3 2.4-.4 1.3-.1 1.7-.1 4.9-.1zm0 1.8c-3.1 0-3.5 0-4.7.1-1 .1-1.5.2-1.9.3-.4.1-.7.3-1 .6-.3.3-.5.6-.6 1-.1.4-.2.9-.3 1.9-.1 1.2-.1 1.6-.1 4.7s0 3.5.1 4.7c.1 1 .2 1.5.3 1.9.1.4.3.7.6 1 .3.3.6.5 1 .6.4.1.9.2 1.9.3 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1-.1 1.5-.2 1.9-.3.4-.1.7-.3 1-.6.3-.3.5-.6.6-1 .1-.4.2-.9.3-1.9.1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c-.1-1-.2-1.5-.3-1.9-.1-.4-.3-.7-.6-1-.3-.3-.6-.5-1-.6-.4-.1-.9-.2-1.9-.3-1.2-.1-1.6-.1-4.7-.1z" />
-                  <path d="M12 6.5A5.5 5.5 0 1012 17.5 5.5 5.5 0 0012 6.5zm0 9a3.5 3.5 0 110-7 3.5 3.5 0 010 7zm5.5-9.8a1.3 1.3 0 100 2.6 1.3 1.3 0 000-2.6z" />
-                </svg>
-              </span>
-              Instagram: @insidesimplicity
+            <li className="flex items-center justify-center gap-2 pt-2 text-center">
+              <Image
+                src="/IG_Icon.png"
+                alt=""
+                width={22}
+                height={22}
+                className="shrink-0 self-center"
+              />
+              <a
+                href="https://www.instagram.com/insidesimplicity/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="self-center text-brand underline-offset-2 hover:underline"
+              >
+                @insidesimplicity
+              </a>
             </li>
           </ul>
         </div>
@@ -215,16 +215,23 @@ export default function Home() {
   return (
     <div className="min-h-dvh bg-white pb-10 font-sans text-slate-900 scheme-light">
       <header className="border-b border-slate-100 bg-white px-4 py-5">
-        <p className="text-center text-lg font-bold tracking-tight text-[#004282]">
-          simplicity.ag
-        </p>
+        <div className="flex justify-center">
+          <Image
+            src="/logo.png"
+            alt="simplicity.ag"
+            width={260}
+            height={62}
+            className="h-10 w-auto max-w-[min(100%,260px)] object-contain [image-rendering:crisp-edges] sm:h-12"
+            priority
+          />
+        </div>
       </header>
 
       <main className="mx-auto max-w-md px-4 pt-8 pb-4">
         <p className="text-center text-[11px] font-medium tracking-[0.2em] text-slate-400 uppercase">
           Deine Karriere
         </p>
-        <h1 className="mt-2 text-center text-3xl font-bold tracking-tight text-[#004282] sm:text-4xl">
+        <h1 className="mt-2 text-center text-3xl font-bold tracking-tight text-brand sm:text-4xl">
           Go for the better
         </h1>
         <p className="mx-auto mt-3 max-w-md text-center text-sm leading-relaxed text-slate-600 sm:text-base">
@@ -256,7 +263,7 @@ export default function Home() {
                           e.target.value as PathValue,
                         )
                       }
-                      className="w-full appearance-none rounded-xl border border-slate-200 bg-[#eef2f7] py-3.5 pr-11 pl-4 text-sm font-medium text-slate-800 shadow-inner outline-none transition focus:border-[#004282] focus:ring-2 focus:ring-[#004282]/25"
+                      className="w-full appearance-none rounded-xl border border-slate-200 bg-brand/10 py-3.5 pr-11 pl-4 text-sm font-medium text-slate-800 shadow-inner outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/25"
                     >
                       <option value="">Berufsweg wählen…</option>
                       {PATH_OPTIONS.map((opt) => (
@@ -285,30 +292,12 @@ export default function Home() {
         <button
           type="button"
           onClick={handleCheck}
-          className="mt-8 flex w-full items-center justify-center gap-2 rounded-xl bg-[#004282] py-4 text-base font-semibold text-white shadow-md transition hover:bg-[#00356d] active:scale-[0.99]"
+          className="mt-8 flex w-full items-center justify-center gap-2 rounded-xl bg-brand py-4 text-base font-semibold text-white shadow-md transition hover:bg-brand-hover active:scale-[0.99]"
         >
           Ergebnis prüfen
           <span aria-hidden>→</span>
         </button>
       </main>
-
-      <footer className="mx-auto mt-12 max-w-md px-4 pb-8 text-center text-xs text-slate-500">
-        <p className="font-semibold text-[#004282]">simplicity.ag</p>
-        <nav className="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-1">
-          <a href="#" className="hover:text-slate-800">
-            Datenschutz
-          </a>
-          <a href="#" className="hover:text-slate-800">
-            AGB
-          </a>
-          <a href="#" className="hover:text-slate-800">
-            Support
-          </a>
-        </nav>
-        <p className="mt-4 text-slate-400">
-          © {new Date().getFullYear()} simplicity.ag. Alle Rechte vorbehalten.
-        </p>
-      </footer>
 
       {showVoucher && <VoucherView onClose={() => setShowVoucher(false)} />}
     </div>
