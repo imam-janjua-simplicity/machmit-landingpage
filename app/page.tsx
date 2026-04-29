@@ -3,7 +3,12 @@
 import Image from "next/image";
 import { useId, useRef, useState } from "react";
 
-const VIDEO_SRC = "/example-video.mp4";
+/** Reihenfolge wie STORIES: Geschichte 1 → Mode, 2 → IT, 3 → Logistik */
+const STORY_VIDEO_SRC = [
+  "/YT_Mach-mit-Messe_Fashionmanagement.mp4",
+  "/YT_Mach-mit-Messe_IT.mp4",
+  "/YT_Mach-mit-Messe_Logistik.mp4",
+] as const;
 
 const PATH_OPTIONS = [
   "Duales Studium - Fashionmanagement",
@@ -60,7 +65,7 @@ function PlayIcon(props: { className?: string }) {
   );
 }
 
-function StoryVideo({ storyLabel }: { storyLabel: string }) {
+function StoryVideo({ storyLabel, src }: { storyLabel: string; src: string }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [showPlayOverlay, setShowPlayOverlay] = useState(true);
 
@@ -80,7 +85,7 @@ function StoryVideo({ storyLabel }: { storyLabel: string }) {
         <video
           ref={videoRef}
           className="absolute inset-0 h-full w-full object-cover"
-          src={VIDEO_SRC}
+          src={src}
           playsInline
           muted
           loop
@@ -105,9 +110,50 @@ function StoryVideo({ storyLabel }: { storyLabel: string }) {
   );
 }
 
+function VoucherCalendarIcon(props: { className?: string }) {
+  return (
+    <svg
+      aria-hidden
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      className={props.className}
+    >
+      <rect x="3" y="5" width="18" height="16" rx="2" />
+      <path d="M8 3v4M16 3v4M3 11h18" />
+    </svg>
+  );
+}
+
+function VoucherLocationIcon(props: { className?: string }) {
+  return (
+    <svg
+      aria-hidden
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      className={props.className}
+    >
+      <path d="M12 21s7-4.35 7-10a7 7 0 10-14 0c0 5.65 7 10 7 10z" />
+      <circle cx="12" cy="11" r="2.5" />
+    </svg>
+  );
+}
+
+function VoucherInstagramIcon(props: { className?: string }) {
+  return (
+    <svg aria-hidden viewBox="0 0 24 24" fill="currentColor" className={props.className}>
+      <path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.9.2 2.4.4.6.2 1 .5 1.4 1 .4.4.7.8.9 1.4.2.5.3 1.2.4 2.4.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.2 1.9-.4 2.4-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.5.2-1.2.3-2.4.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.9-.2-2.4-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.5-.3-1.2-.4-2.4-.1-1.3-.1-1.7-.1-4.9s0-3.6.1-4.9c.1-1.2.2-1.9.4-2.4.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.5-.2 1.2-.3 2.4-.4 1.3-.1 1.7-.1 4.9-.1zm0 1.8c-3.1 0-3.5 0-4.7.1-1 .1-1.5.2-1.9.3-.4.1-.7.3-1 .6-.3.3-.5.6-.6 1-.1.4-.2.9-.3 1.9-.1 1.2-.1 1.6-.1 4.7s0 3.5.1 4.7c.1 1 .2 1.5.3 1.9.1.4.3.7.6 1 .3.3.6.5 1 .6.4.1.9.2 1.9.3 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1-.1 1.5-.2 1.9-.3.4-.1.7-.3 1-.6.3-.3.5-.6.6-1 .1-.4.2-.9.3-1.9.1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c-.1-1-.2-1.5-.3-1.9-.1-.4-.3-.7-.6-1-.3-.3-.6-.5-1-.6-.4-.1-.9-.2-1.9-.3-1.2-.1-1.6-.1-4.7-.1z" />
+      <path d="M12 6.5A5.5 5.5 0 1012 17.5 5.5 5.5 0 0012 6.5zm0 9a3.5 3.5 0 110-7 3.5 3.5 0 010 7zm5.5-9.8a1.3 1.3 0 100 2.6 1.3 1.3 0 000-2.6z" />
+    </svg>
+  );
+}
+
 function VoucherView({ onClose }: { onClose: () => void }) {
   return (
-    <div className="fixed inset-0 z-50 flex flex-col items-center justify-start overflow-y-auto bg-[#F8F9FB] p-4 sm:justify-center sm:p-6 print:static print:overflow-visible print:bg-white print:p-0">
+    <div className="fixed inset-0 z-50 flex flex-col items-center justify-start overflow-y-auto bg-[#F8F9FB] p-4 font-sans sm:justify-center sm:p-6 print:static print:overflow-visible print:bg-white print:p-0">
       <div className="print:hidden mb-4 flex w-full max-w-md justify-end">
         <button
           type="button"
@@ -120,15 +166,15 @@ function VoucherView({ onClose }: { onClose: () => void }) {
 
       <div
         id="voucher-print-root"
-        className="w-full max-w-md rounded-2xl bg-white p-6 shadow-lg ring-1 ring-slate-900/5 sm:p-8 print:max-w-none print:rounded-none print:shadow-none print:ring-0"
+        className="w-full max-w-md rounded-2xl bg-white p-6 font-sans shadow-lg ring-1 ring-slate-900/5 sm:p-8 print:max-w-none print:rounded-none print:shadow-none print:ring-0"
       >
-        <div className="mb-6 flex flex-col items-center text-center print:mb-8">
+        <div className="mb-6 text-left print:mb-8">
           <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700">
             <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2.5">
               <path d="M5 13l4 4L19 7" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </div>
-          <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+          <h2 className="text-2xl font-medium tracking-tight text-slate-900 sm:text-3xl">
             Stark gemacht!
           </h2>
           <p className="mt-2 max-w-sm text-sm leading-relaxed text-slate-600 sm:text-base">
@@ -137,40 +183,43 @@ function VoucherView({ onClose }: { onClose: () => void }) {
         </div>
 
         <div className="border-t border-slate-100 pt-6">
-          <p className="text-center text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
-            Dein Gratis-Eis-Gutschein
+          <p className="text-left text-xl font-medium tracking-tight text-slate-900 sm:text-2xl">
+            Dein Gutschein für ein gratis Eis
           </p>
 
-          <ul className="mt-6 space-y-3 text-sm text-slate-600 sm:text-base">
-            <li className="flex items-center gap-2.5 text-left">
+          <ul className="mt-6 space-y-4 text-left text-xs font-semibold tracking-wide text-slate-500 uppercase sm:text-sm">
+            <li className="flex items-center gap-3">
               <span
-                className="h-1.5 w-1.5 shrink-0 rounded-full bg-brand"
+                className="flex h-5 w-5 shrink-0 items-center justify-center text-slate-400"
                 aria-hidden
-              />
-              <span>Heute gültig</span>
+              >
+                <VoucherCalendarIcon className="h-5 w-5" />
+              </span>
+              <span className="leading-none">Nur heute gültig</span>
             </li>
-            <li className="flex items-center gap-2.5 text-left">
+            <li className="flex items-center gap-3">
               <span
-                className="h-1.5 w-1.5 shrink-0 rounded-full bg-brand"
+                className="flex h-5 w-5 shrink-0 items-center justify-center text-slate-400"
                 aria-hidden
-              />
-              <span>Einlösbar an der Simplicity Eistheke</span>
+              >
+                <VoucherLocationIcon className="h-5 w-5" />
+              </span>
+              <span className="leading-none">Einlösbar an der Simplicity Eistheke</span>
             </li>
-            <li className="flex items-center justify-center gap-2 pt-2 text-center">
-              <Image
-                src="/IG_Icon.png"
-                alt=""
-                width={22}
-                height={22}
-                className="shrink-0 self-center"
-              />
+            <li className="flex items-center gap-3">
+              <span
+                className="flex h-5 w-5 shrink-0 items-center justify-center text-slate-400"
+                aria-hidden
+              >
+                <VoucherInstagramIcon className="h-5 w-5" />
+              </span>
               <a
                 href="https://www.instagram.com/insidesimplicity/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="self-center text-brand underline-offset-2 hover:underline"
+                className="leading-none text-slate-500 underline-offset-2 hover:text-slate-700 hover:underline"
               >
-                @insidesimplicity
+                Instagram: @insidesimplicity
               </a>
             </li>
           </ul>
@@ -231,7 +280,7 @@ export default function Home() {
         <p className="text-center text-[11px] font-medium tracking-[0.2em] text-slate-400 uppercase">
           Deine Karriere
         </p>
-        <h1 className="mt-2 text-center text-3xl font-bold tracking-tight text-brand sm:text-4xl">
+        <h1 className="mt-2 text-center text-3xl font-medium tracking-tight text-brand sm:text-4xl">
           Go for the better
         </h1>
         <p className="mx-auto mt-3 max-w-md text-center text-sm leading-relaxed text-slate-600 sm:text-base">
@@ -245,7 +294,10 @@ export default function Home() {
             const selectId = `${baseId}-path-${story.id}`;
             return (
               <section key={story.id} className="space-y-3">
-                <StoryVideo storyLabel={story.label} />
+                <StoryVideo
+                  storyLabel={story.label}
+                  src={STORY_VIDEO_SRC[index]}
+                />
                 <div>
                   <label
                     htmlFor={selectId}
